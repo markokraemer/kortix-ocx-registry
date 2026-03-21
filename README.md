@@ -1,5 +1,7 @@
-# kortix-ocx-registry
+# Kortix OCX Registry
 
-OCX skill marketplace registry for Kortix.
+The registry package is intentionally empty for now.
 
-<!-- test: auto-submodule-update -->
+Local first-party skills now live directly in `packages/kortix-opencode/skills/`.
+
+When marketplace-only skills return, this package can be repopulated with installable registry entries.

@@ -43,7 +43,14 @@ const indexJson = {
   "namespace": "kortix",
   "author": "kortix",
   "description": "Kortix Marketplace - Skills for Kortix AI Agents",
-  "components": []
+  "components": [
+    {
+      "name": "skill-registry-smoke-test",
+      "version": "1.0.0",
+      "type": "ocx:skill",
+      "description": "Temporary smoke-test skill used to verify registry CI publishing."
+    }
+  ]
 };
 
 const registryJson = {
@@ -54,7 +61,19 @@ const registryJson = {
   "updated": "2026-03-22",
   "registryUrl": "https://master.kortix-registry.pages.dev",
   "repository": "https://github.com/kortix-ai/kortix-ocx-registry",
-  "skills": []
+  "skills": [
+    {
+      "name": "skill-registry-smoke-test",
+      "displayName": "Registry Smoke Test",
+      "description": "Temporary smoke-test skill used to verify registry CI publishing.",
+      "author": "kortix",
+      "tags": [
+        "test",
+        "smoke"
+      ],
+      "path": "skills/skill-registry-smoke-test"
+    }
+  ]
 };
 
 const ocxJson = {
@@ -71,6 +90,8 @@ const ocxJson = {
   "lockRegistries": false,
   "skipCompatCheck": false,
   "components": {
-    "skills": []
+    "skills": [
+      "skills/skill-registry-smoke-test"
+    ]
   }
 };

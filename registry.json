@@ -4,5 +4,12 @@
   "namespace": "kortix",
   "author": "kortix",
   "description": "Kortix Marketplace - Skills for Kortix AI Agents",
-  "components": []
+  "components": [
+    {
+      "name": "skill-registry-smoke-test",
+      "version": "1.0.0",
+      "type": "ocx:skill",
+      "description": "Temporary smoke-test skill used to verify registry CI publishing."
+    }
+  ]
 }

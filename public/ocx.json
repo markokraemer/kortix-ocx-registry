@@ -12,6 +12,8 @@
   "lockRegistries": false,
   "skipCompatCheck": false,
   "components": {
-    "skills": []
+    "skills": [
+      "skills/skill-registry-smoke-test"
+    ]
   }
 }

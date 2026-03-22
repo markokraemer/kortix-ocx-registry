@@ -16,7 +16,6 @@ permissions:
 
 jobs:
   deploy:
-    if: ${{ secrets.CLOUDFLARE_API_KEY != '' && secrets.CLOUDFLARE_EMAIL != '' }}
     runs-on: ubuntu-latest
 
     steps:

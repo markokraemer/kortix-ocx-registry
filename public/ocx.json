@@ -1,32 +1,17 @@
 {
   "$schema": "https://ocx.kdco.dev/schemas/ocx.json",
+  "namespace": "kortix",
+  "author": "kortix",
   "name": "kortix-ocx-registry",
-  "description": "Kortix Marketplace - Skills and Tools for Kortix AI Agents",
+  "description": "Kortix Marketplace - Skills for Kortix AI Agents",
   "registries": {
     "kortix": {
-      "url": "https://registry.kortix.com"
+      "url": "https://master.kortix-registry.pages.dev"
     }
   },
   "lockRegistries": false,
   "skipCompatCheck": false,
   "components": {
-    "skills": [],
-    "tools": [
-      "tools/web-search.ts",
-      "tools/scrape-webpage.ts",
-      "tools/image-search.ts",
-      "tools/show.ts",
-      "tools/presentation-gen.ts",
-      "tools/cron-triggers.ts",
-      "tools/integration-list.ts",
-      "tools/integration-search.ts",
-      "tools/integration-connect.ts",
-      "tools/integration-actions.ts",
-      "tools/integration-request.ts",
-      "tools/integration-run.ts",
-      "tools/integration-exec.ts",
-      "tools/woa-create.ts",
-      "tools/woa-find.ts"
-    ]
+    "skills": []
   }
 }

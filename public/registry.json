@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "name": "kortix-ocx-registry",
   "description": "Kortix Marketplace - Skills for Kortix AI Agents",
-  "updated": "2026-03-09",
+  "updated": "2026-03-22",
   "registryUrl": "https://master.kortix-registry.pages.dev",
   "repository": "https://github.com/kortix-ai/kortix-ocx-registry",
   "skills": []

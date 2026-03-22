@@ -1,0 +1,41 @@
+name: Sync registry artifacts
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'skills/**'
+      - 'scripts/build_registry.py'
+      - '.github/workflows/sync-registry-artifacts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build registry artifacts
+        run: python3 scripts/build_registry.py
+
+      - name: Commit generated files
+        run: |
+          if git diff --quiet -- public registry.json ocx.jsonc worker/index.ts; then
+            echo "No generated changes"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public registry.json ocx.jsonc worker/index.ts
+          git commit -m "chore: sync registry artifacts"
+          git push

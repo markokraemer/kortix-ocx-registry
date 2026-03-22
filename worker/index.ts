@@ -1,60 +1,76 @@
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request) {
     const url = new URL(request.url);
-    
-    // Serve registry.json
-    if (url.pathname === "/registry.json" || url.pathname === "/") {
-      return new Response(registryJson, {
-        headers: {
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": "*",
-          "Cache-Control": "public, max-age=60"
-        }
-      });
+
+    if (url.pathname === '/' || url.pathname === '/registry.json') {
+      return jsonResponse(registryJson);
     }
-    
-    // Serve OCX config
-    if (url.pathname === "/ocx.jsonc" || url.pathname === "/ocx.json") {
-      return new Response(ocxJsonc, {
-        headers: {
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": "*",
-          "Cache-Control": "public, max-age=60"
-        }
-      });
+
+    if (url.pathname === '/index.json') {
+      return jsonResponse(indexJson);
     }
-    
-    // CORS preflight
-    if (request.method === "OPTIONS") {
+
+    if (url.pathname === '/ocx.json' || url.pathname === '/ocx.jsonc') {
+      return jsonResponse(ocxJson);
+    }
+
+    if (request.method === 'OPTIONS') {
       return new Response(null, {
         headers: {
-          "Access-Control-Allow-Origin": "*",
-          "Access-Control-Allow-Methods": "GET, OPTIONS"
-        }
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'GET, OPTIONS',
+        },
       });
     }
-    
-    return new Response("Not Found", { status: 404 });
-  }
+
+    return new Response('Not Found', { status: 404 });
+  },
 };
 
-const registryJson = JSON.stringify({
+function jsonResponse(payload) {
+  return new Response(JSON.stringify(payload, null, 2), {
+    headers: {
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'public, max-age=60',
+    },
+  });
+}
+
+const indexJson = {
+  "name": "kortix-ocx-registry",
+  "version": "1.0.0",
+  "namespace": "kortix",
+  "author": "kortix",
+  "description": "Kortix Marketplace - Skills for Kortix AI Agents",
+  "components": []
+};
+
+const registryJson = {
   "$schema": "https://registry.kortix.com/schema.json",
   "version": "1.0.0",
   "name": "kortix-ocx-registry",
-  "description": "Kortix Marketplace - Skills for Kortix AI Agents. Tools are bundled in @kortix/kortix-oc core package.",
-  "updated": "2026-03-09",
-  "registryUrl": "https://registry.kortix.com",
+  "description": "Kortix Marketplace - Skills for Kortix AI Agents",
+  "updated": "2026-03-22",
+  "registryUrl": "https://master.kortix-registry.pages.dev",
   "repository": "https://github.com/kortix-ai/kortix-ocx-registry",
-  "note": "Tools (web-search, show, etc.) are included in @kortix/kortix-oc core package. This registry contains optional installable skills.",
   "skills": []
-}, null, 2);
+};
 
-const ocxJsonc = JSON.stringify({
+const ocxJson = {
   "$schema": "https://ocx.kdco.dev/schemas/ocx.json",
+  "namespace": "kortix",
+  "author": "kortix",
   "name": "kortix-ocx-registry",
   "description": "Kortix Marketplace - Skills for Kortix AI Agents",
   "registries": {
-    "kortix": { "url": "https://registry.kortix.com" }
+    "kortix": {
+      "url": "https://master.kortix-registry.pages.dev"
+    }
+  },
+  "lockRegistries": false,
+  "skipCompatCheck": false,
+  "components": {
+    "skills": []
   }
-}, null, 2);
+};

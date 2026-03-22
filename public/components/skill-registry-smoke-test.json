@@ -15,7 +15,7 @@
         "skills/skill-registry-smoke-test/SKILL.md"
       ],
       "dist": {
-        "tarball": "https://master.kortix-registry.pages.dev/dist/skill-registry-smoke-test.zip"
+        "tarball": "https://kortix-registry-6om.pages.dev/dist/skill-registry-smoke-test.zip"
       },
       "repository": {
         "type": "git",

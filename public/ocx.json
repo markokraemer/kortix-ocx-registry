@@ -6,7 +6,7 @@
   "description": "Kortix Marketplace - Skills for Kortix AI Agents",
   "registries": {
     "kortix": {
-      "url": "https://master.kortix-registry.pages.dev"
+      "url": "https://kortix-registry-6om.pages.dev"
     }
   },
   "lockRegistries": false,

@@ -59,7 +59,7 @@ const registryJson = {
   "name": "kortix-ocx-registry",
   "description": "Kortix Marketplace - Skills for Kortix AI Agents",
   "updated": "2026-03-22",
-  "registryUrl": "https://master.kortix-registry.pages.dev",
+  "registryUrl": "https://kortix-registry-6om.pages.dev",
   "repository": "https://github.com/kortix-ai/kortix-ocx-registry",
   "skills": [
     {
@@ -84,7 +84,7 @@ const ocxJson = {
   "description": "Kortix Marketplace - Skills for Kortix AI Agents",
   "registries": {
     "kortix": {
-      "url": "https://master.kortix-registry.pages.dev"
+      "url": "https://kortix-registry-6om.pages.dev"
     }
   },
   "lockRegistries": false,
